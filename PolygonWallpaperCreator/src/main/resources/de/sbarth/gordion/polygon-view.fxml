@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<GridPane fx:id="root" xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="de.sbarth.gordion.PolygonController" gridLinesVisible="false" hgap="10" vgap="10" stylesheets="@polygon-view.css">
+    <columnConstraints>
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="150"/>
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="220" halignment="LEFT"/>
+        <ColumnConstraints hgrow="ALWAYS" halignment="LEFT"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints valignment="TOP"/>
+        <RowConstraints valignment="TOP"/>
+        <RowConstraints valignment="TOP"/>
+        <RowConstraints valignment="TOP"/>
+        <RowConstraints valignment="TOP"/>
+        <RowConstraints valignment="TOP"/>
+        <RowConstraints valignment="TOP"/>
+        <RowConstraints valignment="TOP"/>
+        <RowConstraints valignment="TOP"/>
+        <RowConstraints valignment="TOP"/>
+    </rowConstraints>
+
+    <children>
+        <Label text="Size:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <HBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="5" alignment="BASELINE_LEFT">
+            <TextField fx:id="widthTextField" prefWidth="100.0" text="1920"/>
+            <Label text="x"/>
+            <TextField fx:id="heightTextField" prefWidth="100.0" text="1280"/>
+        </HBox>
+
+        <Label text="Colors:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <VBox fx:id="colorPickersRoot" GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="5">
+            <Button fx:id="addColorButton" text="+" onAction="#onAddColorClicked"/>
+        </VBox>
+
+        <Label text="Gradient Direction:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="gradientDirectionComboBox" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Style Presets:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="stylePresetComboBox" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Mesh Jitter:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <Spinner fx:id="meshJitterSpinner" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Color Bands:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <Spinner fx:id="colorBandsSpinner" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Face Color Variants:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+        <Spinner fx:id="faceColorVariantsSpinner" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <Label text="Detail Level:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+        <Spinner fx:id="detailLevelSpinner" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+        <Label text="Seed:" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+        <HBox GridPane.columnIndex="1" GridPane.rowIndex="8" spacing="5" alignment="BASELINE_LEFT">
+            <TextField fx:id="seedTextField" minWidth="130.0" text="0"/>
+            <Button fx:id="randomizeSeedButton" text="Random" onAction="#onRandomizeSeedClicked"/>
+        </HBox>
+
+        <StackPane fx:id="previewImageRoot" GridPane.columnIndex="2" GridPane.rowIndex="0" GridPane.rowSpan="10">
+            <ImageView fx:id="previewImageView" preserveRatio="true" smooth="true" fitWidth="1600" fitHeight="1200" />
+            <ProgressIndicator fx:id="generateImageProgressIndicator" visible="false" minWidth="200" minHeight="200"/>
+        </StackPane>
+
+        <HBox GridPane.columnIndex="0" GridPane.rowIndex="9" GridPane.columnSpan="2" spacing="5" alignment="BASELINE_RIGHT">
+            <Button fx:id="saveButton" text="Save" onAction="#onSaveClicked"/>
+            <Button fx:id="generateButton" text="Generate" onAction="#onGenerateClicked"/>
+        </HBox>
+
+    </children>
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+</GridPane>
